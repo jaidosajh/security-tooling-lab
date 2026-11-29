@@ -1,0 +1,2 @@
+# Authorized OSINT automation
+Import nonpersonal observations from owned assets or authorized public threat-intelligence datasets. CSV fields: kind (domain or sha256), value, source (HTTPS provenance URL), observed (ISO date). The sample uses reserved example domains and an invented hash. The pipeline makes no network calls. It normalizes and deduplicates observations and retains source/date. Multiple URLs do not prove independent corroboration or maliciousness. Future collection adapters should use documented APIs and explicit scope.
