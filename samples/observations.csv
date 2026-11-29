@@ -1,0 +1,5 @@
+kind,value,source,observed
+domain,LAB.EXAMPLE.,https://source-a.example/report,2026-01-01
+domain,lab.example,https://source-b.example/report,2026-01-02
+domain,lab.example,https://source-a.example/report,2026-01-01
+sha256,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,https://source-a.example/report,2026-01-01
