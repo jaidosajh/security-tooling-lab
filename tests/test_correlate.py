@@ -21,3 +21,11 @@ class TestCorrelate(unittest.TestCase):
     def test_reject_credentials(self):
         with self.assertRaises(ValueError):
             correlate([dict(kind='domain', value='lab.example', source='https://user:pass@a.example', observed='2026-01-01')])
+
+    def test_reject_ambiguous_provenance(self):
+        for source in ('https://@a.example/report', 'https://:@a.example/report',
+                       'https://a.example/report?', 'https://a.example/report#',
+                       'https://a.example/re\tport', 'https://a.example/re port'):
+            with self.subTest(source=source), self.assertRaises(ValueError):
+                correlate([dict(kind='domain', value='lab.example', source=source,
+                                observed='2026-01-01')])
