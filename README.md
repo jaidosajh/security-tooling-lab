@@ -32,13 +32,13 @@ bash detection/check_yara.sh
 # Set GHIDRA_HOME to your installed Ghidra directory first
 bash reverse/analyze.sh
 ```
-Restic and Ghidra are optional external prerequisites. See [recovery](docs/restic.md), [reverse engineering](docs/ghidra.md), [OSINT](docs/osint.md), and [validation](docs/validation.md).
+Restic, YARA and Ghidra are optional external prerequisites. See [recovery](docs/restic.md), [reverse engineering](docs/ghidra.md), [OSINT](docs/osint.md), and [validation](docs/validation.md).
 
 ## Detection engineering and roadmap
 
-See [YARA lab](docs/yara.md) and [tooling expansion roadmap](docs/tooling-roadmap.md). The original offline CI run [passed](https://github.com/jaidosajh/security-tooling-lab/actions/runs/46228694691); new YARA checks require execution before claiming success.
+See [YARA lab](docs/yara.md) and [tooling expansion roadmap](docs/tooling-roadmap.md). The expanded CI run [passed on December 21, 2026](https://github.com/jaidosajh/security-tooling-lab/actions/runs/50882528138), including YARA positive/negative checks and the isolated Restic restore drill.
 
 ## Scope and status
-Offline tests exercise the OSINT pipeline. The Restic and Ghidra workflows require local installations and are not claimed as validated until executed. OSINT imports observations from explicitly authorized sources; it does not crawl sites, query people, scan hosts, or bypass access controls. No live customer data, keys or binary samples are committed. Evidence stays local by default. See [security policy](SECURITY.md).
+Offline tests exercise the OSINT pipeline. Restic recovery was validated in isolated CI; Ghidra headless execution remains pending. Neither constitutes production validation. OSINT imports observations from explicitly authorized sources; it does not crawl sites, query people, scan hosts, or bypass access controls. No live customer data, keys or binary samples are committed. Evidence stays local by default. See [security policy](SECURITY.md).
 
 Author: Jai Dosajh — cybersecurity and systems administration portfolio.

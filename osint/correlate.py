@@ -29,7 +29,9 @@ def correlate(rows):
         value = normalize(kind, row["value"])
         source = row["source"].strip()
         url = urlsplit(source)
-        if url.scheme != "https" or not url.hostname or url.username or url.password or url.query or url.fragment:
+        if (url.scheme != "https" or not url.hostname or url.username is not None
+                or url.password is not None or "?" in source or "#" in source
+                or any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in row["source"])):
             raise ValueError("Use a public HTTPS provenance URL without credentials, query or fragment")
         observed = date.fromisoformat(row["observed"]).isoformat()
         grouped.setdefault((kind, value), set()).add((source, observed))
