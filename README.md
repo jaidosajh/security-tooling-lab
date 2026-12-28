@@ -42,3 +42,7 @@ See [YARA lab](docs/yara.md) and [tooling expansion roadmap](docs/tooling-roadma
 Offline tests exercise the OSINT pipeline. The Restic and Ghidra workflows require local installations and are not claimed as validated until executed. OSINT imports observations from explicitly authorized sources; it does not crawl sites, query people, scan hosts, or bypass access controls. No live customer data, keys or binary samples are committed. Evidence stays local by default. See [security policy](SECURITY.md).
 
 Author: Jai Dosajh — cybersecurity and systems administration portfolio.
+
+## Additional maintenance module
+
+See [ghidra validation](docs/ghidra-validation.md) for scope, usage and validation limitations.
