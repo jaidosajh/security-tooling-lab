@@ -1,0 +1,2 @@
+# Ghidra headless validation
+The manual CI workflow requires an explicit official NSA Ghidra release asset URL and its independently verified SHA-256. It installs JDK 21, verifies the archive before extraction, runs the existing self-authored C sample analysis, and checks the function inventory for main and checksum. Select a Ghidra release compatible with JDK 21. No live execution is claimed until a workflow succeeds.
